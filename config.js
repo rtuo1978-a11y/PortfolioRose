@@ -12,6 +12,9 @@ let PRIX = {
 };
 // Remise offerte sur le premier mois de la première inscription, en francs. Mettre 0 pour l'arrêter.
 const REMISE = 5000;
+// Réduction des moins de 12 ans, par mois et par formation, en francs.
+const ENFANT = 10000;
+const AGE_ENFANT = 'Moins de 12 ans';
 const francs = (n) => Number(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + '\u00a0F';
 const chargerPrix = () => fetch(BASE + 'prix?select=formation,en_ligne,domicile&order=ordre', { headers: { apikey: CLE } })
   .then((r) => (r.ok ? r.json() : [])).then((l) => { if (l.length) PRIX = Object.fromEntries(l.map((p) => [p.formation, [p.en_ligne, p.domicile]])); }).catch(() => {});

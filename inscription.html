@@ -21,6 +21,7 @@
     <div id="zone-form">
       <form id="form" novalidate>
         <fieldset><legend>Les formations qui t'intéressent</legend><div class="puces" id="puces"></div></fieldset>
+        <fieldset><legend>Âge de l'élève</legend><div class="puces" id="ages"></div></fieldset>
         <fieldset><legend>Où veux-tu suivre les cours ?</legend><div class="puces" id="lieux"></div></fieldset>
         <div class="devis" id="devis" aria-live="polite"></div>
         <fieldset><legend>Ce prix te va ?</legend><div class="puces">
@@ -34,7 +35,6 @@
         <label class="champ">Nom et prénom de l'élève<input name="nom" autocomplete="name" maxlength="80" required></label>
         <label class="champ">Lieu d'habitation<small>Commune et quartier suffisent, ex. Yopougon, Niangon</small><input name="habitation" autocomplete="address-level2" maxlength="120" required></label>
         <label class="champ">Téléphone ou WhatsApp<small>Pour un enfant, le numéro d'un parent</small><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
-        <fieldset><legend>Âge de l'élève</legend><div class="puces" id="ages"></div></fieldset>
         <label class="champ">Un projet, une question ? <small>Facultatif</small><textarea name="message" rows="3" maxlength="500"></textarea></label>
         <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
         <label class="accord"><input type="checkbox" name="accord" required><span>J'ai 18 ans ou plus, ou je suis le parent de l'élève. J'accepte que Goyéli Rose garde ces informations pour me contacter au sujet des cours. Elles ne sont ni publiées ni vendues, et je peux demander leur suppression.</span></label>

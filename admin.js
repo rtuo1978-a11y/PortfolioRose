@@ -37,7 +37,7 @@ const VUES = {
   async inscriptions(z) {
     const l = await table('inscriptions?select=*&order=recue_le.desc&limit=300');
     await chargerPrix();
-    const depart = (i) => { const s = (k) => francs(i.formations.reduce((t, f) => t + (PRIX[f]?.[k] || 0), 0)); return i.cours === 'En ligne' ? s(0) : i.cours === 'À domicile' ? s(1) : `${s(0)} en ligne, ${s(1)} à domicile`; };
+    const depart = (i) => { const s = (k) => francs(i.formations.reduce((t, f) => t + Math.max(0, (PRIX[f]?.[k] || 0) - (i.tranche_age === AGE_ENFANT ? ENFANT : 0)), 0)); return i.cours === 'En ligne' ? s(0) : i.cours === 'À domicile' ? s(1) : `${s(0)} en ligne, ${s(1)} à domicile`; };
     const n = l.filter((x) => x.suivi === 'À rappeler').length;
     $('#titre').textContent = n ? `${n} à rappeler` : 'Inscriptions'; document.title = n ? `(${n}) Mes inscriptions` : 'Mes inscriptions';
     z.replaceChildren(...l.map((i) => {
