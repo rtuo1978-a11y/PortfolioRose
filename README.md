@@ -10,7 +10,6 @@ En ligne : **https://rtuo1978-a11y.github.io/PortfolioRose/**
 - Mon parcours, de X-Market en 2021 jusqu'à FlowManage aujourd'hui.
 - Mes compétences, certifications et engagements.
 - La liste de mes dépôts GitHub, chargée en direct depuis l'API GitHub.
-- Mon CV en PDF à télécharger.
 
 ## Comment c'est fait
 
@@ -22,7 +21,6 @@ Polices : Bricolage Grotesque et Caveat, hébergées dans `assets/fonts`.
 
 - **Ajouter un projet** : copier un bloc `<article class="patch …">` dans `index.html`, changer le texte et les `data-tags` (`web`, `mobile`, `equipe`, `prix`).
 - **Changer la phrase « En ce moment »** : modifier la liste `updates` en haut de `script.js`.
-- **Mettre à jour le CV** : remplacer `assets/docs/CV_Tuo_Goyeli_Rose.pdf`.
 
 Chaque modification poussée sur la branche `main` est mise en ligne automatiquement par GitHub Pages.
 
