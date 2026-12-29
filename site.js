@@ -4,7 +4,7 @@ const $ = (s) => document.querySelector(s);
 const FORMATIONS = [
   ['Jeux vidéo', '▶', '#ff8a6e', 'Invente ton héros, tes niveaux et tes règles.', ['Déplacer un personnage au clavier', 'Score, vies et collisions', 'Partager le jeu avec tes amis']],
   ['Python', 'Py', '#ffc21f', 'Le langage idéal pour débuter, et utilisé par les pros.', ['Variables, conditions et boucles', 'Quiz, calculatrice, petit robot', 'Lire et corriger ses erreurs']],
-  ['Bureautique', 'W P X', '#c6f432', 'Word, PowerPoint et Excel pour l’école et le travail.', ['Un exposé Word bien présenté', 'Un PowerPoint qu’on a envie d’écouter', 'Tableaux, formules et graphiques Excel']],
+  ['Bureautique', 'WXPA', '#c6f432', 'Word, Excel, PowerPoint et Access pour l’école et le travail.', ['Courriers, CV et exposés avec Word', 'Tableaux, formules et graphiques Excel', 'Un PowerPoint qu’on a envie d’écouter', 'Une base de données avec Access']],
   ['Applications', 'App', '#8fb0ff', 'Une appli mobile ou web, de l’idée au téléphone.', ['Dessiner les écrans', 'Programmer les boutons', 'Tester sur un vrai téléphone']],
   ['Algorithmique', '1→2', '#c6f432', 'Apprendre à penser avant de coder.', ['Découper un gros problème', 'Chercher, trier, compter', 'Préparer examens et concours']],
   ['C++', 'C++', '#8fb0ff', 'Un langage puissant, derrière beaucoup de grands jeux.', ['Les bases, pas à pas', 'Fonctions, tableaux et mémoire', 'Des programmes très rapides']],
