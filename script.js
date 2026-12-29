@@ -58,6 +58,7 @@
       ["fm-profil.jpg", "Profil : points, badges et meilleur citoyen du mois"],
       ["fm-sos.jpg", "Alerte secours : maintenir le bouton pour envoyer sa position"]
     ]},
+    smart: { title: "SmartMetter", items: [["smartmetter-schema.svg", "Le client paie, l'IA valide le paiement, le compteur rétablit le courant à distance"]] },
     ace: { title: "Apotheosis ACE", items: [
       ["ace-accueil.jpg", "Accueil du banquet"],
       ["ace-inscription.jpg", "Inscription d'un invité et choix de la table"],
@@ -84,7 +85,9 @@
     document.querySelectorAll("[data-gallery]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         current = galleries[btn.getAttribute("data-gallery")]; idx = 0;
-        gTitle.textContent = "Écrans de " + current.title;
+        gTitle.textContent = current.title;
+        document.querySelector(".gallery-nav").hidden = current.items.length < 2;
+        document.querySelector(".gallery-note").hidden = current.items.length < 2;
         show(); dlg.showModal();
       });
     });
@@ -98,6 +101,36 @@
     dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
   } else {
     document.querySelectorAll("[data-gallery]").forEach(function (b) { b.hidden = true; });
+  }
+
+  // Éclats de lumière derrière la photo, et profondeur au passage de la souris
+  var hero = document.getElementById("hero"), cv = document.getElementById("eclats");
+  if (hero && cv && !reduce) {
+    var x = cv.getContext("2d"), pts = [], vu = true, taille = function () {
+      cv.width = hero.clientWidth; cv.height = hero.clientHeight;
+      pts = Array.from({ length: Math.min(70, cv.width / 14) }, function () {
+        return { x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.9 + 0.5, v: Math.random() * 0.28 + 0.06, p: Math.random() * 6.3, c: Math.random() < 0.55 ? "#FFCF3F" : "#FF7DB8" };
+      });
+    };
+    taille(); window.addEventListener("resize", taille);
+    new IntersectionObserver(function (e) { vu = e[0].isIntersecting; }).observe(hero);
+    (function image(ms) {
+      requestAnimationFrame(image);
+      if (!vu) return;
+      x.clearRect(0, 0, cv.width, cv.height);
+      pts.forEach(function (p) {
+        p.y -= p.v; if (p.y < -4) p.y = cv.height + 4;
+        x.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(p.p + (ms || 0) / 1400));
+        x.fillStyle = p.c; x.beginPath(); x.arc(p.x + Math.sin(p.p + p.y / 60) * 8, p.y, p.r, 0, 6.3); x.fill();
+      });
+    })();
+    if (matchMedia("(hover:hover)").matches) hero.addEventListener("pointermove", function (e) {
+      hero.style.setProperty("--mx", (e.clientX / innerWidth - 0.5).toFixed(3)); hero.style.setProperty("--my", (e.clientY / innerHeight - 0.5).toFixed(3));
+    });
+  }
+  if (!reduce && "IntersectionObserver" in window) {
+    var oeil = new IntersectionObserver(function (l) { l.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("la"); oeil.unobserve(e.target); } }); }, { rootMargin: "0px 0px -10% 0px" });
+    document.querySelectorAll("main section:not(.hero) h2, .miss-photo img, .feature").forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add("monte"); oeil.observe(e); } });
   }
 
   var y = document.getElementById("year");

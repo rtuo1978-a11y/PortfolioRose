@@ -6,7 +6,7 @@ En ligne : **https://rtuo1978-a11y.github.io/PortfolioRose/**
 
 ## Ce qu'il y a dedans
 
-- Mes projets présentés comme un pagne n'zassa : chaque pièce est un projet, avec un filtre (mobile, web, en équipe, primés).
+- Mes projets et un filtre (mobile, web, en équipe, primés).
 - Mon parcours, de X-Market en 2021 jusqu'à FlowManage aujourd'hui.
 - Mes compétences, certifications et engagements.
 - Mon titre de Miss Informatique Côte d'Ivoire 2026, avec les photos.
@@ -14,8 +14,8 @@ En ligne : **https://rtuo1978-a11y.github.io/PortfolioRose/**
 ## Comment c'est fait
 
 Un site statique, sans framework : `index.html`, `style.css` et `script.js`.
-Couleurs : bleu nuit `#131A3A`, rose `#F4A6C6` / `#E2558F`, jaune `#F6C945`, gris `#C7CAD6`.
-Polices : Bricolage Grotesque et Caveat, hébergées dans `assets/fonts`.
+Couleurs : bleu nuit `#070C26`, blanc, rose `#FF7DB8`, jaune `#FFCF3F`.
+Polices : Bodoni Moda et Instrument Sans, hébergées dans `assets/fonts`.
 
 ## Le modifier
 
