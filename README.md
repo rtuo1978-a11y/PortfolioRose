@@ -9,7 +9,7 @@ En ligne : **https://rtuo1978-a11y.github.io/PortfolioRose/**
 - Mes projets présentés comme un pagne n'zassa : chaque pièce est un projet, avec un filtre (mobile, web, en équipe, primés).
 - Mon parcours, de X-Market en 2021 jusqu'à FlowManage aujourd'hui.
 - Mes compétences, certifications et engagements.
-- La liste de mes dépôts GitHub, chargée en direct depuis l'API GitHub.
+- Mon titre de Miss Informatique Côte d'Ivoire 2026, avec les photos.
 
 ## Comment c'est fait
 
@@ -35,3 +35,8 @@ puis ouvrir http://localhost:8000.
 ## Et la version Django ?
 
 J'ai aussi une version Django de mon portfolio, avec une base de données et un espace administrateur pour gérer mes projets sans toucher au code. Elle demande un hébergeur Python (PythonAnywhere, Render ou Railway) : GitHub Pages ne sert que des sites statiques, c'est pour ça que cette version-ci est en HTML, CSS et JavaScript.
+
+## Les branches
+
+- `main` : ce portfolio.
+- `formations` : le site de mes formations, https://formations-goyeli-rose.onrender.com

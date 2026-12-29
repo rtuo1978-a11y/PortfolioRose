@@ -5,6 +5,7 @@
   // "En ce moment" — rotating real updates
   var updates = [
     "je coordonne FlowManage, une application contre les inondations.",
+    "je porte la couronne de Miss Informatique Côte d'Ivoire 2026.",
     "je termine ma Licence 3 à l'ESATIC.",
     "je cherche un stage de fin de cycle de 3 à 6 mois à Abidjan.",
     "je fais grandir N'Zassa, ma plateforme sur la culture ivoirienne."
@@ -45,41 +46,6 @@
       empty.hidden = shown !== 0;
     });
   });
-
-  // Live GitHub repositories
-  var list = document.getElementById("repos");
-  function esc(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
-    });
-  }
-  function ago(dateStr) {
-    var d = new Date(dateStr);
-    var days = Math.round((Date.now() - d.getTime()) / 86400000);
-    if (days <= 0) return "mis à jour aujourd'hui";
-    if (days === 1) return "mis à jour hier";
-    if (days < 31) return "mis à jour il y a " + days + " jours";
-    return "mis à jour en " + d.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
-  }
-  if (list && window.fetch) {
-    fetch("https://api.github.com/users/rtuo1978-a11y/repos?sort=pushed&per_page=20")
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (repos) {
-        repos = repos.filter(function (r) { return !r.fork && !r.archived && r.name !== "rtuo1978-a11y" && r.name !== "PortfolioRose"; });
-        if (!repos.length) throw new Error("vide");
-        list.innerHTML = repos.slice(0, 9).map(function (r) {
-          return '<li><a href="' + esc(r.html_url) + '">' + esc(r.name) + "</a>" +
-            "<p>" + esc(r.description || "Un projet en cours, la description arrive bientôt.") + "</p>" +
-            '<div class="repo-info">' +
-            (r.language ? '<span><span class="lang-dot" aria-hidden="true"></span>' + esc(r.language) + "</span>" : "") +
-            "<span>" + ago(r.pushed_at) + "</span></div></li>";
-        }).join("");
-      })
-      .catch(function () {
-        list.innerHTML = '<li class="repo-loading">Impossible de charger mes dépôts pour le moment. Retrouvez-les directement sur GitHub.</li>';
-      });
-  }
-
 
   // Screens gallery
   var galleries = {
