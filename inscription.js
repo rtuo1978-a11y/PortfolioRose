@@ -10,7 +10,7 @@ const choisies = () => [...document.querySelectorAll('#puces input:checked')].ma
 // Le programme s'écrit pendant que l'élève remplit le formulaire
 function programme() {
   const d = Object.fromEntries(new FormData($('#form'))), f = choisies(), zone = $('#console');
-  const lignes = [['formations', f.length ? '[' + f.map((x) => `"${x}"`).join(', ') + ']' : ''], ['cours', d.cours && `"${d.cours}"`], ['budget', d.budget], ['eleve', d.nom && `"${d.nom.trim()}"`], ['habite', d.habitation && `"${d.habitation.trim()}"`], ['telephone', d.telephone && '"•••"'], ['age', d.tranche_age && `"${d.tranche_age}"`]];
+  const lignes = [['formations', f.length ? '[' + f.map((x) => `"${x}"`).join(', ') + ']' : ''], ['cours', d.cours && `"${d.cours}"`], ['prix', d.accordprix === 'oui' ? '"ok"' : d.accordprix && (d.budget || '"à négocier"')], ['eleve', d.nom && `"${d.nom.trim()}"`], ['habite', d.habitation && `"${d.habitation.trim()}"`], ['telephone', d.telephone && '"•••"'], ['age', d.tranche_age && `"${d.tranche_age}"`]];
   zone.replaceChildren(...lignes.map(([k, v]) => {
     const l = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i');
     b.textContent = k; i.textContent = v || '…'; l.append(b, ' = ', i); return l;
@@ -33,11 +33,22 @@ function devis() {
   const t = document.createElement('p'); t.className = 'total';
   t.textContent = f.length > 1 ? `Ensemble, à partir de ${texte(somme(0), somme(1))} par mois` : 'Prix de départ, par mois';
   z.append(t);
+  const nego = document.querySelector('[name=accordprix]:checked')?.value === 'non';
+  if (REMISE && !nego) {
+    const c = document.createElement('div'), s = document.createElement('b'), p = document.createElement('p');
+    c.className = 'remise'; s.textContent = '−' + francs(REMISE);
+    p.textContent = `Première inscription : ton premier mois passe à ${texte(somme(0) - REMISE, somme(1) - REMISE)}.`;
+    c.append(s, p); z.append(c);
+  }
   const m = montant(), depart = somme(lieu === 'À domicile' ? 1 : 0);
   $('#conseil').textContent = m >= 1000 && m < depart ? `C’est moins que le prix de départ (${francs(depart)}). Tu peux quand même envoyer, on en parlera.` : '';
 }
 $('[name=budget]').addEventListener('input', (e) => { const n = montant(); e.target.value = n ? n.toLocaleString('fr-FR').replace(/\s/g, ' ') : ''; });
-$('#form').addEventListener('input', () => { programme(); devis(); });
+$('#form').addEventListener('input', (e) => {
+  if (e.target.name === 'accordprix') { $('#nego').hidden = e.target.value !== 'non'; if (e.target.value === 'non') $('[name=budget]').focus(); }
+  programme();
+  if (['formation', 'cours', 'accordprix', 'budget'].includes(e.target.name)) devis();
+});
 programme(); devis();
 chargerPrix().then(devis);
 
@@ -58,7 +69,8 @@ $('#form').onsubmit = async (e) => {
   const probleme =
     !formations.length ? ['Choisis au moins une formation.', '#puces input'] :
     !d.cours ? ['Dis-moi où tu veux suivre les cours.', '#lieux input'] :
-    montant() < 1000 || montant() > 5000000 ? ['Écris le montant que tu proposes par mois, ex. 30 000.', '[name=budget]'] :
+    !d.accordprix ? ['Dis-moi si le prix te va, ou si tu veux négocier.', '[name=accordprix]'] :
+    d.accordprix === 'non' && (montant() < 1000 || montant() > 5000000) ? ['Écris le montant que tu proposes par mois, ex. 30 000.', '[name=budget]'] :
     v('nom').length < 2 ? ['Écris le nom de l’élève.', '[name=nom]'] :
     v('habitation').length < 2 ? ['Écris la commune ou le quartier.', '[name=habitation]'] :
     !/^[0-9+ ().-]{8,20}$/.test(v('telephone')) ? ['Vérifie le numéro de téléphone.', '[name=telephone]'] :
@@ -67,15 +79,15 @@ $('#form').onsubmit = async (e) => {
   $('#erreur').textContent = probleme ? probleme[0] : '';
   if (probleme) return f.querySelector(probleme[1]).focus();
   const b = f.querySelector('[type=submit]');
-  const montantEnvoye = montant();
+  const nego = d.accordprix === 'non', montantEnvoye = montant();
   b.disabled = true; b.textContent = 'Envoi…';
   try {
-    if (!d.site) await envoyer('inscriptions', { nom: v('nom'), habitation: v('habitation'), telephone: v('telephone'), tranche_age: d.tranche_age, formations, cours: d.cours, budget: montant(), message: v('message') || null, accord: true });
+    if (!d.site) await envoyer('inscriptions', { nom: v('nom'), habitation: v('habitation'), telephone: v('telephone'), tranche_age: d.tranche_age, formations, cours: d.cours, negocie: nego, budget: nego ? montantEnvoye : null, negociation: nego ? v('negociation') || null : null, remise: nego ? 0 : REMISE, message: v('message') || null, accord: true });
     const m = document.createElement('div');
     m.className = 'merci'; m.tabIndex = -1;
     m.innerHTML = '<h3>C’est noté, <em></em></h3><p></p>';
     m.querySelector('em').textContent = v('nom').split(/\s+/)[0] + ' !';
-    m.querySelector('p').textContent = `Je te rappelle bientôt au ${v('telephone')} pour ${formations.join(', ')}. Tu proposes ${francs(montantEnvoye)} par mois, on en parle ensemble.`;
+    m.querySelector('p').textContent = `Je te rappelle bientôt au ${v('telephone')} pour ${formations.join(', ')}. ${nego ? `Tu proposes ${francs(montantEnvoye)} par mois : on négocie au téléphone.` : REMISE ? `Ta remise de ${francs(REMISE)} est notée pour le premier mois.` : ''}`;
     const a = document.createElement('a');
     a.className = 'bouton';
     if (WHATSAPP) { a.textContent = 'M’écrire sur WhatsApp'; a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour, je viens de m’inscrire sur le site des formations.')}`; }

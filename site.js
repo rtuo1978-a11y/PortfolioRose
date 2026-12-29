@@ -40,6 +40,7 @@ function montrerPrix() {
   }));
   document.querySelectorAll('#grille .carte').forEach((c) => { const p = PRIX[c.querySelector('input').value]; if (p) c.querySelector('.des').textContent = `Dès ${francs(Math.min(...p))} par mois`; });
 }
+if (REMISE) document.querySelectorAll('[data-remise]').forEach((x) => { x.hidden = false; x.querySelector('b').textContent = '−' + francs(REMISE); });
 montrerPrix();
 chargerPrix().then(montrerPrix);
 

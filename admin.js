@@ -24,6 +24,7 @@ const table = (chemin, methode = 'GET', corps, entetes) => api('/rest/v1/' + che
 const el = (balise, classe, texte, props = {}) => { const e = document.createElement(balise); if (classe) e.className = classe; if (texte != null) e.textContent = texte; return Object.assign(e, props); };
 const quand = (d) => new Date(d).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 const international = (t) => { const n = t.replace(/\D/g, '').replace(/^00/, ''); return t.trim().startsWith('+') || t.trim().startsWith('00') || n.length > 10 ? n : '225' + n; };
+const numero = (i) => i.telephone.replace(/\D/g, '').slice(-8);
 const ligne = (titre, texte) => { const p = el('p'); p.append(el('b', '', titre + ' : '), texte); return p; };
 const effacer = (nom, qui, fiche, id) => el('button', 'mini rouge', 'Supprimer', { type: 'button', onclick: async () => { if (confirm(`Supprimer ${qui} ? On ne pourra pas revenir en arrière.`)) await agir(() => table(`${nom}?id=eq.${id}`, 'DELETE'), () => fiche.remove()); } });
 async function agir(f, apres) { try { await f(); apres?.(); } catch (e) { probleme(e); } }
@@ -45,7 +46,9 @@ const VUES = {
       for (const v of ['À rappeler', 'Appelé', 'Inscrit', 'Pas de suite']) s.append(new Option(v, v, false, v === i.suivi));
       g.append(el('a', 'mini vert', 'Appeler', { href: 'tel:' + i.telephone.replace(/[^\d+]/g, '') }),
         el('a', 'mini', 'WhatsApp', { href: `https://wa.me/${international(i.telephone)}?text=${encodeURIComponent('Bonjour, c’est Goyéli Rose. Merci pour l’inscription à la formation ' + i.formations.join(', ') + '. Quand peut-on en parler ?')}`, target: '_blank', rel: 'noopener' }), s, effacer('inscriptions', i.nom, f, i.id));
-      f.append(el('h2', '', i.nom), el('time', '', quand(i.recue_le)), ligne('Veut apprendre', i.formations.join(', ')), ligne('Habite', i.habitation), ligne('Âge', i.tranche_age), ligne('Cours', i.cours), ligne('Propose', i.budget ? `${francs(i.budget)} par mois (départ : ${depart(i)})` : 'pas de montant'), ligne('Téléphone', i.telephone));
+      f.append(el('h2', '', i.nom), el('time', '', quand(i.recue_le)), ligne('Veut apprendre', i.formations.join(', ')), ligne('Habite', i.habitation), ligne('Âge', i.tranche_age), ligne('Cours', i.cours), ligne(i.negocie ? 'Veut négocier' : 'Prix', i.negocie ? `propose ${francs(i.budget)} par mois (départ : ${depart(i)})` : `accepte le prix de départ, ${depart(i)} par mois`), ligne('Téléphone', i.telephone));
+      if (i.negociation) f.append(ligne('Son argument', i.negociation));
+      if (i.remise) f.append(ligne('Remise', l.some((x) => x.id < i.id && numero(x) === numero(i)) ? 'à refuser, ce numéro est déjà inscrit' : `−${francs(i.remise)} à enlever du premier mois`));
       if (i.message) f.append(ligne('Message', i.message));
       f.append(g); return f;
     }));
