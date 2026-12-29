@@ -13,25 +13,63 @@ const FORMATIONS = [
   ['Vibe coding', 'IA', '#c6f432', 'Créer avec l’IA, en comprenant ce qu’elle écrit.', ['Bien expliquer ce qu’on veut', 'Relire, tester et corriger le code', 'Protéger ses mots de passe']],
 ];
 $('#grille').innerHTML = FORMATIONS.map(([n, i, c, t, l]) => `<li><label class="carte"><input type="checkbox" name="f" value="${n}"><span class="icone" style="background:${c}${i.length > 3 ? ';font-size:17px' : ''}" aria-hidden="true">${i}</span><h3>${n}</h3><p>${t}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul><span class="choisir" aria-hidden="true"></span></label></li>`).join('');
-const puces = (zone, nom, type, liste) => ($(zone).innerHTML = liste.map((v) => `<label class="puce"><input type="${type}" name="${nom}" value="${v}">${v}</label>`).join(''));
-puces('#puces', 'g', 'checkbox', FORMATIONS.map((f) => f[0]));
-puces('#ages', 'tranche_age', 'radio', ['6-10 ans', '11-14 ans', '15-17 ans', '18 ans et plus']);
-puces('#lieux', 'cours', 'radio', ['À domicile', 'En ligne', 'Je ne sais pas encore']);
 
-// Les cartes et les puces du formulaire montrent le même choix
-const choisies = () => [...document.querySelectorAll('#puces input:checked')].map((x) => x.value);
-let formVisible = false;
+// Les formations cochées partent avec le lien vers la page d'inscription
+let auFormulaire = false;
 function compter() {
-  const n = choisies().length;
-  $('#compte').textContent = n > 1 ? `${n} choisies` : '1 choisie';
-  $('#barre').classList.toggle('oui', n > 0 && !formVisible);
+  const c = [...document.querySelectorAll('#grille input:checked')].map((x) => x.value);
+  $('#compte').textContent = c.length > 1 ? `${c.length} choisies` : '1 choisie';
+  $('#barre').classList.toggle('oui', c.length > 0 && !auFormulaire);
+  document.querySelectorAll('.vers').forEach((l) => (l.href = 'inscription.html' + (c.length ? '?f=' + encodeURIComponent(c.join('|')) : '')));
 }
-document.addEventListener('change', (e) => {
-  if (e.target.name !== 'f' && e.target.name !== 'g') return;
-  document.querySelectorAll(`input[value="${e.target.value}"]`).forEach((x) => (x.checked = e.target.checked));
-  compter();
-});
-new IntersectionObserver(([e]) => { formVisible = e.isIntersecting; compter(); }).observe($('#inscription'));
+$('#grille').onchange = compter;
+compter();
+new IntersectionObserver(([e]) => { auFormulaire = e.isIntersecting; compter(); }).observe($('#appel'));
+
+// ---------- Tarifs : ceux de la base, modifiables dans l'espace admin
+const francs = (n) => n.toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + '\u00a0F';
+function montrerTarifs(liste) {
+  $('#prix').replaceChildren(...liste.map((t) => {
+    const li = document.createElement('li');
+    li.innerHTML = '<div><h3></h3><p></p></div><p class="heure"><b></b> l’heure</p><p class="mois"><b></b> le mois</p>';
+    li.querySelector('h3').textContent = t.titre;
+    li.querySelector('div p').textContent = t.detail;
+    li.querySelector('.heure b').textContent = francs(t.heure);
+    li.querySelector('.mois b').textContent = francs(t.mois);
+    return li;
+  }));
+}
+montrerTarifs([
+  { titre: 'En ligne', detail: 'Enfants, jeunes et adultes. Un ordinateur et une connexion suffisent.', heure: 3500, mois: 25000 },
+  { titre: 'À domicile, enfants et jeunes', detail: 'Je viens chez toi, un parent est présent.', heure: 5000, mois: 35000 },
+  { titre: 'À domicile, adultes', detail: 'À ton rythme, sur tes propres documents ou ton projet.', heure: 6000, mois: 45000 },
+  { titre: 'En petit groupe', detail: 'De 3 à 5 personnes, chez l’une d’elles. Prix par personne.', heure: 2500, mois: 18000 },
+]);
+fetch(BASE + 'tarifs?select=titre,detail,heure,mois&order=ordre', { headers: { apikey: CLE } }).then((r) => (r.ok ? r.json() : [])).then((l) => l.length && montrerTarifs(l)).catch(() => {});
+
+// ---------- Animations (aucune si l'appareil demande moins de mouvement)
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const mots = ['un jeu vidéo', 'un CV sur Word', 'un budget sur Excel', 'mon appli', 'un exposé PowerPoint', 'un programme Python'];
+  (async () => {
+    const z = $('#tape'), pause = (ms) => new Promise((r) => setTimeout(r, ms));
+    for (let i = 0; ; i = (i + 1) % mots.length) {
+      for (let n = 1; n <= mots[i].length; n++) { z.textContent = mots[i].slice(0, n); await pause(65); }
+      await pause(1700);
+      for (let n = mots[i].length; n >= 0; n--) { z.textContent = mots[i].slice(0, n); await pause(28); }
+    }
+  })();
+  const vue = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu-la'); vue.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('main h2, .grille > li, .prix > li, .plateau, #exemple, .portrait, .preuves li').forEach((x) => {
+    if (x.getBoundingClientRect().top < innerHeight) return;
+    x.classList.add('arrive'); x.style.transitionDelay = ([...x.parentNode.children].indexOf(x) % 3) * 80 + 'ms'; vue.observe(x);
+  });
+  const image = $('.accroche img');
+  if (matchMedia('(hover: hover)').matches) $('.haut').onpointermove = (e) => { image.style.translate = `${(e.clientX / innerWidth - 0.5) * -26}px ${(e.clientY / innerHeight - 0.5) * -18}px`; };
+}
+
+// ---------- Entrée discrète de l'espace admin : 5 touches rapides sur le { } du bas de page
+let touches = [];
+$('#signe').onclick = () => { touches = [...touches.filter((t) => Date.now() - t < 2500), Date.now()]; if (touches.length >= 5) location.href = 'admin.html'; };
 
 // ---------- Mini-jeu
 const NIVEAUX = [
@@ -102,38 +140,3 @@ fetch(BASE + 'avis?select=prenom,formation,texte&publie=eq.true&order=recu_le.de
   })
   .catch(() => {});
 
-// ---------- Inscription
-$('#form').onsubmit = async (e) => {
-  e.preventDefault();
-  const f = e.target, d = Object.fromEntries(new FormData(f)), formations = choisies(), v = (k) => (d[k] || '').trim();
-  const probleme =
-    !formations.length ? ['Choisis au moins une formation.', '#puces input'] :
-    v('nom').length < 2 ? ['Écris le nom de l’élève.', '[name=nom]'] :
-    v('habitation').length < 2 ? ['Écris la commune ou le quartier.', '[name=habitation]'] :
-    !/^[0-9+ ().-]{8,20}$/.test(v('telephone')) ? ['Vérifie le numéro de téléphone.', '[name=telephone]'] :
-    !d.tranche_age ? ['Choisis l’âge de l’élève.', '#ages input'] :
-    !d.cours ? ['Dis-moi où tu veux suivre les cours.', '#lieux input'] :
-    !d.accord ? ['Coche la case d’accord pour que je puisse te contacter.', '[name=accord]'] : null;
-  $('#erreur').textContent = probleme ? probleme[0] : '';
-  if (probleme) return f.querySelector(probleme[1]).focus();
-  const b = f.querySelector('[type=submit]');
-  b.disabled = true; b.textContent = 'Envoi…';
-  try {
-    if (!d.site) await envoyer('inscriptions', { nom: v('nom'), habitation: v('habitation'), telephone: v('telephone'), tranche_age: d.tranche_age, formations, cours: d.cours, message: v('message') || null, accord: true });
-    const m = document.createElement('div');
-    m.className = 'merci'; m.tabIndex = -1;
-    m.innerHTML = '<h3>C’est noté, <em></em></h3><p></p>';
-    m.querySelector('em').textContent = v('nom').split(/\s+/)[0] + ' !';
-    m.querySelector('p').textContent = `Je te rappelle bientôt au ${v('telephone')} pour : ${formations.join(', ')}.`;
-    if (WHATSAPP) {
-      const a = document.createElement('a');
-      a.className = 'bouton'; a.textContent = 'M’écrire sur WhatsApp';
-      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour, je viens de m’inscrire sur le site des formations.')}`;
-      m.append(a);
-    }
-    $('#zone-form').replaceChildren(m); m.focus();
-  } catch {
-    $('#erreur').textContent = 'L’envoi n’a pas marché. Vérifie ta connexion et réessaie, ou écris à rtuo1978@gmail.com.';
-    b.disabled = false; b.textContent = 'Envoyer mon inscription';
-  }
-};

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Formations en informatique pour enfants et jeunes | Goyéli Rose Tuo</title>
+<title>Formations en informatique pour enfants, jeunes et adultes | Goyéli Rose Tuo</title>
 <meta name="description" content="Bureautique, Python, C++, applications, jeux vidéo, GitHub et vibe coding. Cours à domicile ou en ligne.">
 <meta property="og:title" content="Crée tes jeux et tes applis">
-<meta property="og:description" content="Formations en informatique pour enfants et jeunes, à domicile ou en ligne.">
+<meta property="og:description" content="Formations en informatique pour enfants, jeunes et adultes, à domicile ou en ligne.">
 <meta property="og:image" content="https://formations-goyeli-rose.onrender.com/partage.jpg">
 <meta name="theme-color" content="#1747ff">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
@@ -18,12 +18,13 @@
   <div class="large">
     <nav aria-label="Principale">
       <a class="marque" href="#"><b aria-hidden="true">{ }</b> Goyéli Rose, formatrice</a>
-      <a class="lien" href="#inscription">M'inscrire</a>
+      <a class="lien vers" href="inscription.html">M'inscrire</a>
     </nav>
     <div class="accroche">
       <div>
         <h1>Crée tes <em>jeux</em> et tes applis.</h1>
-        <p>Des cours d'informatique pour les enfants et les jeunes, chez toi ou en ligne. Tu apprends en fabriquant quelque chose qui marche.</p>
+        <p>Des cours d'informatique pour les enfants, les jeunes et les adultes, chez toi ou en ligne. Tu apprends en fabriquant quelque chose qui marche.</p>
+        <p class="tape" aria-hidden="true"><b>&gt;</b> je veux créer <span id="tape">un jeu vidéo</span></p>
         <div class="actions">
           <a class="bouton" href="#formations">Choisir ma formation</a>
           <a class="lien" href="#jeu">Essayer de coder</a>
@@ -33,6 +34,7 @@
     </div>
   </div>
 </header>
+<div class="defile" aria-hidden="true"><div><span>print("Bonjour")</span><span>=SOMME(B2:B9)</span><span>git push</span><span>#include &lt;iostream&gt;</span><span>for i in range(3):</span><span>&lt;h1&gt;Mon site&lt;/h1&gt;</span><span>robot.sauter()</span><span>while vies &gt; 0:</span><span>print("Bonjour")</span><span>=SOMME(B2:B9)</span><span>git push</span><span>#include &lt;iostream&gt;</span><span>for i in range(3):</span><span>&lt;h1&gt;Mon site&lt;/h1&gt;</span><span>robot.sauter()</span><span>while vies &gt; 0:</span></div></div>
 
 <main>
 <section class="jeu" id="jeu">
@@ -61,6 +63,15 @@
     <h2 class="tete">Qu'est-ce que tu veux <em>apprendre</em>&nbsp;?</h2>
     <p>Choisis une ou plusieurs formations. Tu peux commencer sans rien savoir.</p>
     <ul class="grille" id="grille"></ul>
+  </div>
+</section>
+
+<section class="tarifs" id="tarifs">
+  <div class="large">
+    <h2 class="tete">Combien <em>ça coûte</em>&nbsp;?</h2>
+    <p>Tu paies à l'heure ou au mois. Un mois, c'est 8 heures de cours, soit 2 heures par semaine.</p>
+    <ul class="prix" id="prix"></ul>
+    <p class="note">Tarifs indicatifs. Le prix final et le déplacement se décident ensemble au téléphone, avant le premier cours.</p>
   </div>
 </section>
 
@@ -103,33 +114,17 @@
   <div class="large"><h2>Ils ont appris <em>avec moi</em></h2><div class="avis" id="liste-avis"></div></div>
 </section>
 
-<section class="inscription" id="inscription">
-  <div class="large deux">
-    <div>
-      <h2>Réserve <em>ta place</em></h2>
-      <p class="intro">Remplis ce formulaire. Je te rappelle pour parler de ton niveau, des horaires et du tarif. Ça ne t'engage à rien.</p>
-    </div>
-    <div id="zone-form">
-      <form id="form" novalidate>
-        <fieldset><legend>Ta ou tes formations</legend><div class="puces" id="puces"></div></fieldset>
-        <label class="champ">Nom et prénom de l'élève<input name="nom" autocomplete="name" maxlength="80" required></label>
-        <label class="champ">Lieu d'habitation<small>Commune et quartier suffisent, ex. Yopougon, Niangon</small><input name="habitation" autocomplete="address-level2" maxlength="120" required></label>
-        <label class="champ">Téléphone ou WhatsApp<small>Pour un enfant, le numéro d'un parent</small><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
-        <fieldset><legend>Âge de l'élève</legend><div class="puces" id="ages"></div></fieldset>
-        <fieldset><legend>Les cours</legend><div class="puces" id="lieux"></div></fieldset>
-        <label class="champ">Un projet, une question ? <small>Facultatif</small><textarea name="message" rows="3" maxlength="500"></textarea></label>
-        <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
-        <label class="accord"><input type="checkbox" name="accord" required><span>J'ai 18 ans ou plus, ou je suis le parent de l'élève. J'accepte que Goyéli Rose garde ces informations pour me contacter au sujet des cours. Elles ne sont ni publiées ni vendues, et je peux demander leur suppression.</span></label>
-        <p class="erreur" id="erreur" role="alert"></p>
-        <button class="bouton" type="submit">Envoyer mon inscription</button>
-      </form>
-    </div>
+<section class="appel" id="appel">
+  <div class="large">
+    <h2>Plusieurs personnes ont déjà commencé. <em>On t'attend.</em></h2>
+    <p>Enfant, étudiant, parent ou salarié : avance avec la technologie, à ton rythme.</p>
+    <a class="bouton vers" href="inscription.html">Réserver ma place</a>
   </div>
 </section>
 </main>
 
-<footer><div class="large"><span>Goyéli Rose Tuo, Abidjan</span><a href="mailto:rtuo1978@gmail.com">rtuo1978@gmail.com</a><a href="avis.html">Tu as suivi un cours ? Laisse ton avis</a></div></footer>
-<div class="barre" id="barre"><span id="compte" aria-live="polite"></span><a class="bouton" href="#inscription">M'inscrire</a></div>
+<footer><div class="large"><span>Goyéli Rose Tuo, Abidjan</span><a href="mailto:rtuo1978@gmail.com">rtuo1978@gmail.com</a><a href="avis.html">Tu as suivi un cours ? Laisse ton avis</a><span class="signe" id="signe" aria-hidden="true">{ }</span></div></footer>
+<div class="barre" id="barre"><span id="compte" aria-live="polite"></span><a class="bouton vers" href="inscription.html">M'inscrire</a></div>
 <script src="config.js"></script>
 <script src="site.js"></script>
 </body>

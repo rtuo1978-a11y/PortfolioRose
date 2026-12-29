@@ -1,8 +1,9 @@
-# Site des formations de Goyéli Rose Tuo
+# Formations en informatique
 
-Site statique (HTML, CSS, JavaScript), hébergé gratuitement sur Render. Les inscriptions arrivent dans la base Supabase `formations-informatique`.
+Site statique : `index.html` (accueil), `inscription.html` (formulaire), `avis.html` (avis des élèves), `admin.html` (espace de la formatrice).
 
-- **Voir les inscriptions :** Supabase, projet `formations-informatique`, Table Editor, table `inscriptions`. La colonne `suivi` sert à noter où tu en es.
-- **Publier un avis :** les élèves écrivent sur `/avis.html`. Dans la table `avis`, passer `publie` à `true`. La rubrique apparaît sur le site dès le premier avis publié.
-- **Bouton WhatsApp :** mettre le numéro dans `config.js`, ligne `WHATSAPP`.
-- **Changer les formations :** liste `FORMATIONS` au début de `site.js`. Un nouveau nom doit aussi être ajouté à la règle de la table `inscriptions`.
+- Inscriptions, avis et tarifs sont dans Supabase, projet `formations-informatique`. Le public peut seulement ajouter une inscription ou un avis, et lire les tarifs et les avis publiés.
+- L'espace admin s'ouvre avec le compte Supabase de la formatrice. On y arrive par `admin.html` ou en touchant 5 fois vite le `{ }` en bas de l'accueil.
+- La fonction Supabase `alerte` envoie une notification au téléphone à chaque inscription.
+- Le numéro WhatsApp se règle dans `config.js`.
+- Après un envoi sur GitHub, lancer « Manual Deploy » dans Render si le site ne change pas.

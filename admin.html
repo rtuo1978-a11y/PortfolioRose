@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mes inscriptions</title><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#04281c">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icone-192.png"><link rel="manifest" href="admin.webmanifest">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+<section id="connexion" class="large" hidden>
+  <h1>Espace <em>formatrice</em></h1>
+  <form id="entrer">
+    <label class="champ">E-mail<input name="email" type="email" autocomplete="username" required></label>
+    <label class="champ">Mot de passe<input name="passe" type="password" autocomplete="current-password" required></label>
+    <p class="erreur" id="refus" role="alert"></p>
+    <button class="bouton" type="submit">Entrer</button>
+  </form>
+  <p><a href="index.html">Retour au site</a></p>
+</section>
+<div id="espace" hidden>
+  <header class="large tete-admin"><h1 id="titre">Inscriptions</h1><button class="mini" id="sortir" type="button">Sortir</button></header>
+  <div class="large alerte" id="zone-alerte"><p id="etat-alerte" aria-live="polite"></p><button class="bouton" id="activer" type="button">Activer les alertes</button></div>
+  <div class="large onglets"><button data-o="inscriptions" type="button">Inscriptions</button><button data-o="avis" type="button">Avis</button><button data-o="tarifs" type="button">Tarifs</button></div>
+  <main class="large" id="contenu" aria-live="polite"></main>
+</div>
+<script src="config.js"></script><script src="admin.js"></script>
+</body>
+</html>
