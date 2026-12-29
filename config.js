@@ -5,6 +5,15 @@ const CLE = 'sb_publishable_FSysJDV9k-wfGmcy7HVSTg_EHFT0jfA';
 // Numéro WhatsApp de la formatrice, avec l'indicatif et sans espace, ex. '2250700000000'. Vide = pas de bouton.
 const WHATSAPP = '';
 
+// Prix de départ par mois, en francs : [en ligne, à domicile]. Ceux de la base (espace admin) les remplacent.
+let PRIX = {
+  'Bureautique': [30000, 35000], 'Algorithmique': [30000, 35000], 'Python': [30000, 35000], 'C++': [30000, 35000], 'GitHub et hébergement': [30000, 35000], 'Vibe coding': [30000, 35000],
+  'Applications': [70000, 75000], 'Logiciels': [70000, 75000], 'Jeux vidéo': [70000, 75000],
+};
+const francs = (n) => Number(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + '\u00a0F';
+const chargerPrix = () => fetch(BASE + 'prix?select=formation,en_ligne,domicile&order=ordre', { headers: { apikey: CLE } })
+  .then((r) => (r.ok ? r.json() : [])).then((l) => { if (l.length) PRIX = Object.fromEntries(l.map((p) => [p.formation, [p.en_ligne, p.domicile]])); }).catch(() => {});
+
 async function envoyer(table, donnees) {
   const r = await fetch(BASE + table, {
     method: 'POST',

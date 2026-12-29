@@ -35,6 +35,8 @@ function probleme(e) {
 const VUES = {
   async inscriptions(z) {
     const l = await table('inscriptions?select=*&order=recue_le.desc&limit=300');
+    await chargerPrix();
+    const depart = (i) => { const s = (k) => francs(i.formations.reduce((t, f) => t + (PRIX[f]?.[k] || 0), 0)); return i.cours === 'En ligne' ? s(0) : i.cours === 'À domicile' ? s(1) : `${s(0)} en ligne, ${s(1)} à domicile`; };
     const n = l.filter((x) => x.suivi === 'À rappeler').length;
     $('#titre').textContent = n ? `${n} à rappeler` : 'Inscriptions'; document.title = n ? `(${n}) Mes inscriptions` : 'Mes inscriptions';
     z.replaceChildren(...l.map((i) => {
@@ -43,7 +45,7 @@ const VUES = {
       for (const v of ['À rappeler', 'Appelé', 'Inscrit', 'Pas de suite']) s.append(new Option(v, v, false, v === i.suivi));
       g.append(el('a', 'mini vert', 'Appeler', { href: 'tel:' + i.telephone.replace(/[^\d+]/g, '') }),
         el('a', 'mini', 'WhatsApp', { href: `https://wa.me/${international(i.telephone)}?text=${encodeURIComponent('Bonjour, c’est Goyéli Rose. Merci pour l’inscription à la formation ' + i.formations.join(', ') + '. Quand peut-on en parler ?')}`, target: '_blank', rel: 'noopener' }), s, effacer('inscriptions', i.nom, f, i.id));
-      f.append(el('h2', '', i.nom), el('time', '', quand(i.recue_le)), ligne('Veut apprendre', i.formations.join(', ')), ligne('Habite', i.habitation), ligne('Âge', i.tranche_age), ligne('Cours', i.cours), ligne('Téléphone', i.telephone));
+      f.append(el('h2', '', i.nom), el('time', '', quand(i.recue_le)), ligne('Veut apprendre', i.formations.join(', ')), ligne('Habite', i.habitation), ligne('Âge', i.tranche_age), ligne('Cours', i.cours), ligne('Propose', i.budget ? `${francs(i.budget)} par mois (départ : ${depart(i)})` : 'pas de montant'), ligne('Téléphone', i.telephone));
       if (i.message) f.append(ligne('Message', i.message));
       f.append(g); return f;
     }));
@@ -61,14 +63,14 @@ const VUES = {
   },
   async tarifs(z) {
     $('#titre').textContent = 'Tarifs';
-    const l = await table('tarifs?select=*&order=ordre');
-    z.replaceChildren(...l.map((t) => {
+    const l = await table('prix?select=*&order=ordre');
+    z.replaceChildren(el('p', 'vide', 'Prix de départ, par mois. Le site change dès que tu enregistres.'), ...l.map((t) => {
       const f = el('form', 'fiche tarif'), g = el('div', 'gestes'), ok = el('button', 'mini vert', 'Enregistrer', { type: 'submit' });
-      const champ = (nom, n, props) => { const c = el('label', 'champ', nom); c.append(el('input', '', null, { name: n, value: t[n], required: true, ...props })); return c; };
+      const champ = (nom, n) => { const c = el('label', 'champ', nom); c.append(el('input', '', null, { name: n, value: t[n], required: true, type: 'number', min: 0, max: 5000000, inputMode: 'numeric' })); return c; };
       g.append(ok);
-      f.append(champ('Formule', 'titre', { maxLength: 60 }), champ('Prix par heure', 'heure', { type: 'number', min: 0, max: 500000, inputMode: 'numeric' }), champ('Prix par mois', 'mois', { type: 'number', min: 0, max: 5000000, inputMode: 'numeric' }), g);
+      f.append(el('h2', '', t.formation), champ('En ligne', 'en_ligne'), champ('À domicile', 'domicile'), g);
       f.oninput = () => (ok.textContent = 'Enregistrer');
-      f.onsubmit = (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); agir(() => table(`tarifs?id=eq.${t.id}`, 'PATCH', { titre: d.titre, heure: +d.heure, mois: +d.mois }), () => (ok.textContent = 'Enregistré ✓')); };
+      f.onsubmit = (e) => { e.preventDefault(); const d = Object.fromEntries(new FormData(f)); agir(() => table(`prix?formation=eq.${encodeURIComponent(t.formation)}`, 'PATCH', { en_ligne: +d.en_ligne, domicile: +d.domicile }), () => (ok.textContent = 'Enregistré ✓')); };
       return f;
     }));
   },

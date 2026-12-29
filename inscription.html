@@ -4,28 +4,30 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>M'inscrire à une formation | Goyéli Rose Tuo</title>
 <meta name="description" content="Choisis ta formation en informatique et réserve ta place.">
-<meta name="theme-color" content="#04281c">
+<meta name="theme-color" content="#1747ff">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="preload" href="bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body class="page-inscription">
 <div class="large">
-  <nav aria-label="Principale"><a class="marque" href="index.html"><b aria-hidden="true">{ }</b> Goyéli Rose, formatrice</a><a class="lien" href="index.html#tarifs">Voir les tarifs</a></nav>
+  <nav aria-label="Principale"><a class="marque" href="index.html"><b aria-hidden="true">{ }</b> Goyéli Rose, formatrice</a></nav>
   <main class="deux">
     <div class="cote">
       <h1>Réserve <em>ta place</em></h1>
-      <p class="intro">Remplis ce formulaire en une minute. Je te rappelle pour parler du niveau, des horaires et du prix. Ça ne t'engage à rien.</p>
+      <p class="intro">Remplis ce formulaire en une minute. Tu proposes ton prix, je t'appelle et on s'organise. Ça ne t'engage à rien.</p>
       <div class="console" aria-hidden="true"><div id="console"></div><div class="jauge"><div id="jauge"></div></div></div>
     </div>
     <div id="zone-form">
       <form id="form" novalidate>
         <fieldset><legend>Les formations qui t'intéressent</legend><div class="puces" id="puces"></div></fieldset>
+        <fieldset><legend>Où veux-tu suivre les cours ?</legend><div class="puces" id="lieux"></div></fieldset>
+        <div class="devis" id="devis" aria-live="polite"></div>
+        <label class="champ">Combien proposes-tu par mois ?<small>Écris ton budget. On en discute ensemble au téléphone.</small><span class="montant"><input name="budget" inputmode="numeric" autocomplete="off" maxlength="9" required><span aria-hidden="true">F / mois</span></span><span class="conseil" id="conseil" aria-live="polite"></span></label>
         <label class="champ">Nom et prénom de l'élève<input name="nom" autocomplete="name" maxlength="80" required></label>
         <label class="champ">Lieu d'habitation<small>Commune et quartier suffisent, ex. Yopougon, Niangon</small><input name="habitation" autocomplete="address-level2" maxlength="120" required></label>
         <label class="champ">Téléphone ou WhatsApp<small>Pour un enfant, le numéro d'un parent</small><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
         <fieldset><legend>Âge de l'élève</legend><div class="puces" id="ages"></div></fieldset>
-        <fieldset><legend>Les cours</legend><div class="puces" id="lieux"></div></fieldset>
         <label class="champ">Un projet, une question ? <small>Facultatif</small><textarea name="message" rows="3" maxlength="500"></textarea></label>
         <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
         <label class="accord"><input type="checkbox" name="accord" required><span>J'ai 18 ans ou plus, ou je suis le parent de l'élève. J'accepte que Goyéli Rose garde ces informations pour me contacter au sujet des cours. Elles ne sont ni publiées ni vendues, et je peux demander leur suppression.</span></label>

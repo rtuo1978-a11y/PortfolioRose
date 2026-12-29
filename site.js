@@ -12,7 +12,7 @@ const FORMATIONS = [
   ['GitHub et hébergement', '↑', '#ff8a6e', 'Garder ton code en sécurité et le mettre en ligne.', ['Sauvegarder avec Git et GitHub', 'Travailler à plusieurs', 'Publier un site sur Render ou GitHub Pages']],
   ['Vibe coding', 'IA', '#c6f432', 'Créer avec l’IA, en comprenant ce qu’elle écrit.', ['Bien expliquer ce qu’on veut', 'Relire, tester et corriger le code', 'Protéger ses mots de passe']],
 ];
-$('#grille').innerHTML = FORMATIONS.map(([n, i, c, t, l]) => `<li><label class="carte"><input type="checkbox" name="f" value="${n}"><span class="icone" style="background:${c}${i.length > 3 ? ';font-size:17px' : ''}" aria-hidden="true">${i}</span><h3>${n}</h3><p>${t}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul><span class="choisir" aria-hidden="true"></span></label></li>`).join('');
+$('#grille').innerHTML = FORMATIONS.map(([n, i, c, t, l]) => `<li><label class="carte"><input type="checkbox" name="f" value="${n}"><span class="icone" style="background:${c}${i.length > 3 ? ';font-size:17px' : ''}" aria-hidden="true">${i}</span><h3>${n}</h3><p>${t}</p><ul>${l.map((x) => `<li>${x}</li>`).join('')}</ul><b class="des"></b><span class="choisir" aria-hidden="true"></span></label></li>`).join('');
 
 // Les formations cochées partent avec le lien vers la page d'inscription
 let auFormulaire = false;
@@ -26,36 +26,33 @@ $('#grille').onchange = compter;
 compter();
 new IntersectionObserver(([e]) => { auFormulaire = e.isIntersecting; compter(); }).observe($('#appel'));
 
-// ---------- Tarifs : ceux de la base, modifiables dans l'espace admin
-const francs = (n) => n.toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + '\u00a0F';
-function montrerTarifs(liste) {
-  $('#prix').replaceChildren(...liste.map((t) => {
-    const li = document.createElement('li');
-    li.innerHTML = '<div><h3></h3><p></p></div><p class="heure"><b></b> l’heure</p><p class="mois"><b></b> le mois</p>';
-    li.querySelector('h3').textContent = t.titre;
-    li.querySelector('div p').textContent = t.detail;
-    li.querySelector('.heure b').textContent = francs(t.heure);
-    li.querySelector('.mois b').textContent = francs(t.mois);
+// ---------- Prix de départ, les formations au même prix sont regroupées
+function montrerPrix() {
+  const groupes = new Map();
+  for (const [f, p] of Object.entries(PRIX)) groupes.set(p.join(), [...(groupes.get(p.join()) || []), f]);
+  $('#prix').replaceChildren(...[...groupes].map(([p, noms]) => {
+    const [ligne, maison] = p.split(','), li = document.createElement('li');
+    li.innerHTML = '<h3></h3><p class="heure">En ligne, dès<b></b>par mois</p><p class="mois">À domicile, dès<b></b>par mois</p>';
+    li.querySelector('h3').textContent = noms.join(', ');
+    li.querySelector('.heure b').textContent = francs(ligne);
+    li.querySelector('.mois b').textContent = francs(maison);
     return li;
   }));
+  document.querySelectorAll('#grille .carte').forEach((c) => { const p = PRIX[c.querySelector('input').value]; if (p) c.querySelector('.des').textContent = `Dès ${francs(Math.min(...p))} par mois`; });
 }
-montrerTarifs([
-  { titre: 'En ligne', detail: 'Enfants, jeunes et adultes. Un ordinateur et une connexion suffisent.', heure: 3500, mois: 25000 },
-  { titre: 'À domicile, enfants et jeunes', detail: 'Je viens chez toi, un parent est présent.', heure: 5000, mois: 35000 },
-  { titre: 'À domicile, adultes', detail: 'À ton rythme, sur tes propres documents ou ton projet.', heure: 6000, mois: 45000 },
-  { titre: 'En petit groupe', detail: 'De 3 à 5 personnes, chez l’une d’elles. Prix par personne.', heure: 2500, mois: 18000 },
-]);
-fetch(BASE + 'tarifs?select=titre,detail,heure,mois&order=ordre', { headers: { apikey: CLE } }).then((r) => (r.ok ? r.json() : [])).then((l) => l.length && montrerTarifs(l)).catch(() => {});
+montrerPrix();
+chargerPrix().then(montrerPrix);
 
 // ---------- Animations (aucune si l'appareil demande moins de mouvement)
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const mots = ['un jeu vidéo', 'un CV sur Word', 'un budget sur Excel', 'mon appli', 'un exposé PowerPoint', 'un programme Python'];
+  const mots = ['ton jeu.', 'ton appli.', 'ton site.', 'ton CV.'];
   (async () => {
     const z = $('#tape'), pause = (ms) => new Promise((r) => setTimeout(r, ms));
+    await pause(2600);
     for (let i = 0; ; i = (i + 1) % mots.length) {
-      for (let n = 1; n <= mots[i].length; n++) { z.textContent = mots[i].slice(0, n); await pause(65); }
-      await pause(1700);
-      for (let n = mots[i].length; n >= 0; n--) { z.textContent = mots[i].slice(0, n); await pause(28); }
+      if (i || z.dataset.fait) for (let n = 5; n <= mots[i].length; n++) { z.textContent = mots[i].slice(0, n); await pause(75); }
+      z.dataset.fait = 1; await pause(1700);
+      for (let n = mots[i].length; n >= 4; n--) { z.textContent = mots[i].slice(0, n); await pause(28); }
     }
   })();
   const vue = new IntersectionObserver((l) => l.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vu-la'); vue.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
