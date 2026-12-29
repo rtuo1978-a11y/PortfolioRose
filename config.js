@@ -8,7 +8,7 @@ const WHATSAPP = '';
 // Prix de départ par mois, en francs : [en ligne, à domicile]. Ceux de la base (espace admin) les remplacent.
 let PRIX = {
   'Bureautique': [30000, 35000], 'Algorithmique': [30000, 35000], 'Python': [30000, 35000], 'C++': [30000, 35000], 'GitHub et hébergement': [30000, 35000], 'Vibe coding': [30000, 35000],
-  'Applications': [70000, 75000], 'Logiciels': [70000, 75000], 'Jeux vidéo': [70000, 75000],
+  'Applications': [70000, 75000], 'Logiciels': [70000, 75000], 'Jeux vidéo': [80000, 85000],
 };
 // Remise offerte sur le premier mois de la première inscription, en francs. Mettre 0 pour l'arrêter.
 const REMISE = 5000;
