@@ -28,7 +28,7 @@ nav .lien{text-decoration:none;padding:12px 0}
 .accroche h1{grid-column:1/-1;font-size:clamp(56px,min(11.2vw,17.6vh),152px);line-height:.9;letter-spacing:-.043em;position:relative;z-index:1}
 .accroche h1 em{color:var(--lime);font-size:1.16em;letter-spacing:-.03em;white-space:nowrap}
 .accroche h1 em::after{content:"";display:inline-block;width:.06em;height:.72em;margin-left:.06em;vertical-align:-.04em;background:var(--vert);animation:curseur 1s steps(2) infinite}
-.mot{display:inline-block;animation:tombe-mot .7s cubic-bezier(.2,1.3,.4,1) backwards}.mot:nth-of-type(2){animation-delay:.08s}.mot:nth-of-type(3){animation-delay:.16s}.mot:nth-of-type(4){animation-delay:.75s}em.mot{animation-delay:.85s}
+.mot{display:inline-block;animation:tombe-mot .7s cubic-bezier(.2,1.3,.4,1) backwards}.mot:nth-of-type(2){animation-delay:.1s}.mot:nth-of-type(3){animation-delay:.75s}em.mot{animation-delay:.85s}
 @keyframes tombe-mot{from{transform:translateY(-70%) rotate(-7deg);opacity:0}}
 .raye{position:relative}.raye::after{content:"";position:absolute;left:-2%;right:0;top:56%;height:.1em;border-radius:9px;background:var(--corail);transform:rotate(-3deg);transform-origin:left;animation:raye .45s .6s cubic-bezier(.6,0,.2,1) backwards}
 @keyframes raye{from{transform:rotate(-3deg) scaleX(0)}}
