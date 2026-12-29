@@ -115,3 +115,26 @@ section{padding:clamp(84px,11vw,150px) var(--bord)}
 }
 @media(max-width:430px){.tool-grid{gap:30px 22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Verre bleu : panneaux translucides posés sur des lueurs fixes */
+:root{--verre:linear-gradient(140deg,#6f95ff3d,#2f55d626 48%,#4a74ff33);--reflet:inset 0 1px 0 #ffffff59,inset 0 0 0 1px #a9c0ff38,0 24px 60px #02061a66}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(46vmax 40vmax at 88% 22%,#2f5cff80,#2f5cff00 70%),radial-gradient(40vmax 36vmax at 6% 74%,#ff5fa85c,#ff5fa800 70%),radial-gradient(26vmax 22vmax at 62% 96%,#ffcf3f33,#ffcf3f00 70%),#070c26}
+.nav nav,.btn-verre,.feature,.patch,.timeline li{background:var(--verre);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);box-shadow:var(--reflet)}
+.nav::before{background:linear-gradient(#070c26b3 20%,#070c2600)}
+.btn-verre:hover{background:#7fa0ff59}
+.hero::after{display:none}.foot{background:none}
+.f-yala,.f-rose,.f-gold{color:#fff}.f-yala h3{color:var(--jaune)}.f-rose h3{color:var(--rose)}
+.feature .stack li,.quilt .stack li,.filter{background:#ffffff1f}.feature .checks-list li::before{border-color:var(--rose)}
+.f-rose .see{background:var(--rose);color:var(--nuit)}.phones-fan img{border-color:#0b1335}
+.yala-card{background:radial-gradient(90% 70% at 50% 0,#ff7db8e6 0,#7a2f86b3 46%,#0b133599 100%);box-shadow:var(--reflet)}
+.filter.is-on{background:var(--jaune)}
+.quilt{display:grid;gap:16px}.patch{border:0;border-radius:26px;padding:32px clamp(22px,3.4vw,44px)}
+.timeline{display:grid;gap:14px}.timeline li{border:0;border-radius:24px;padding:26px clamp(22px,3.4vw,44px)}
+.patch .meta,.timeline p,.tete p{color:#d3dcff}
+.contact{background:radial-gradient(60% 90% at 50% 110%,#ff5fa8 0,#8a2f86aa 40%,#070c2600 78%)}
+@media(max-width:700px){.hero::after{display:block;background:linear-gradient(#070c2600,#070c26e0 34%,#070c26d9 62%,#070c2600)}.nav .btn{box-shadow:0 6px 20px #02061a66}}
+@media(prefers-reduced-transparency:reduce){.nav nav,.btn-verre,.feature,.patch,.timeline li{background:#16235c;backdrop-filter:none}}
+/* Le bandeau du haut floute ce qui passe dessous */
+.nav::before{inset:0 0 -22px;background:linear-gradient(#070c26d9 55%,#070c2600);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
+/* Pleins et déliés plus lisibles en petit */
+.nav-name,.yala-word,.year,.facts strong,.method-steps li::before{font-optical-sizing:none;font-variation-settings:"opsz" 13;font-weight:560}
