@@ -3,7 +3,7 @@
 const BASE = 'https://bqnssnfzylimgyyxeuaq.supabase.co/rest/v1/';
 const CLE = 'sb_publishable_FSysJDV9k-wfGmcy7HVSTg_EHFT0jfA';
 // Numéro WhatsApp de la formatrice, avec l'indicatif et sans espace, ex. '2250700000000'. Vide = pas de bouton.
-const WHATSAPP = '';
+const WHATSAPP = '2250700091152';
 
 // Prix de départ par mois, en francs : [en ligne, à domicile]. Ceux de la base (espace admin) les remplacent.
 let PRIX = {
