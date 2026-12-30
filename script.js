@@ -134,7 +134,7 @@
     var x = cv.getContext("2d"), pts = [], vu = true, taille = function () {
       cv.width = hero.clientWidth; cv.height = hero.clientHeight;
       pts = Array.from({ length: Math.min(70, cv.width / 14) }, function () {
-        return { x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.9 + 0.5, v: Math.random() * 0.28 + 0.06, p: Math.random() * 6.3, c: Math.random() < 0.55 ? "#FFCF3F" : "#FF7DB8" };
+        return { x: Math.random() * cv.width, y: Math.random() * cv.height, r: Math.random() * 1.9 + 0.5, v: Math.random() * 0.28 + 0.06, p: Math.random() * 6.3, c: Math.random() < 0.55 ? "#E8A200" : "#E0468F" };
       });
     };
     taille(); window.addEventListener("resize", taille);

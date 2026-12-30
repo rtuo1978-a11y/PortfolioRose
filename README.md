@@ -14,7 +14,7 @@ En ligne : **https://rtuo1978-a11y.github.io/PortfolioRose/**
 ## Comment c'est fait
 
 Un site statique, sans framework : `index.html`, `style.css` et `script.js`.
-Couleurs : bleu nuit `#070C26`, blanc, rose `#FF7DB8`, jaune `#FFCF3F`.
+Couleurs : fond beige rosé `#F8E7E1`, sections bleues `#14226E`, rose `#FF7DB8`, jaune `#FFCF3F`.
 Polices : Bodoni Moda et Instrument Sans, hébergées dans `assets/fonts`.
 
 ## Le modifier
