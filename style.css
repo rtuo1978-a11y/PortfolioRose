@@ -138,3 +138,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .nav::before{inset:0 0 -22px;background:linear-gradient(#070c26d9 55%,#070c2600);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
 /* Pleins et déliés plus lisibles en petit */
 .nav-name,.yala-word,.year,.facts strong,.method-steps li::before{font-optical-sizing:none;font-variation-settings:"opsz" 13;font-weight:560}
+/* Choix de la langue */
+.nav-droite{display:flex;align-items:center;gap:10px}
+.langue{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;font-weight:700;font-size:.96rem;text-decoration:none;background:var(--verre);box-shadow:var(--reflet);transition:.2s}.langue:hover{background:var(--rose);color:var(--nuit)}
+@media(max-width:700px){.langue{width:44px;height:44px}}
+@media(max-width:360px){.nav-name{font-size:1.35rem}.nav .btn{padding-inline:14px}}

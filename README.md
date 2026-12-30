@@ -40,3 +40,7 @@ J'ai aussi une version Django de mon portfolio, avec une base de données et un 
 
 - `main` : ce portfolio.
 - `formations` : le site de mes formations, https://formations-goyeli-rose.onrender.com
+
+## Deux langues
+
+`index.html` est en français, `en.html` en anglais. Un texte changé dans l'une doit l'être aussi dans l'autre. Les phrases et légendes de `script.js` suivent la langue de la page.

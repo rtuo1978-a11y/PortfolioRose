@@ -2,8 +2,24 @@
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // "En ce moment" — rotating real updates
-  var updates = [
+  var en = document.documentElement.lang === "en";
+
+  // Changer de langue sans perdre sa place dans la page
+  var langue = document.querySelector(".langue");
+  if (langue) langue.addEventListener("click", function () {
+    var ici = "";
+    document.querySelectorAll("main section[id]").forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight / 2) ici = s.id; });
+    if (ici && ici !== "hero") langue.href = langue.getAttribute("href").split("#")[0] + "#" + ici;
+  });
+
+  // « En ce moment » : les phrases tournent
+  var updates = en ? [
+    "I'm leading FlowManage, an app that helps people deal with floods.",
+    "I hold the Miss Informatique Côte d'Ivoire 2026 crown.",
+    "I'm finishing my bachelor's degree at ESATIC.",
+    "I'm looking for a 3 to 6 month final-year internship in Abidjan.",
+    "I'm growing N'Zassa, my platform about Ivorian culture."
+  ] : [
     "je coordonne FlowManage, une application contre les inondations.",
     "je porte la couronne de Miss Informatique Côte d'Ivoire 2026.",
     "je termine ma Licence 3 à l'ESATIC.",
@@ -67,6 +83,15 @@
       ["ace-resultats.jpg", "Résultats : les plats commandés, table par table"]
     ]}
   };
+  if (en) {
+    var legendes = {
+      flowmanage: ["Welcome: the risk map near your home", "Sign in", "Map of risk areas, current alert and SOS button", "Alerts sorted by level, read aloud", "Advice for before, during and after, plus AI tips", "Profile: points, badges and citizen of the month", "Emergency: hold the button to send your location"],
+      smart: ["The customer pays, AI validates the payment, the meter restores the power remotely"],
+      ace: ["Banquet home page", "Guest sign-up and table choice", "Dish choice, can be changed for 2 minutes", "Administrator dashboard", "Results: the dishes ordered, table by table"]
+    };
+    Object.keys(legendes).forEach(function (k) { galleries[k].items.forEach(function (it, n) { it[1] = legendes[k][n]; }); });
+    galleries.smart.items[0][0] = "smartmetter-schema-en.svg";
+  }
   var dlg = document.getElementById("gallery");
   var gImg = document.getElementById("gallery-img");
   var gCap = document.getElementById("gallery-cap");
@@ -76,7 +101,7 @@
   function show() {
     var it = current.items[idx];
     gImg.src = "assets/img/projets/" + it[0];
-    gImg.alt = current.title + " : " + it[1];
+    gImg.alt = current.title + (en ? ": " : " : ") + it[1];
     gCap.textContent = it[1];
     gCount.textContent = (idx + 1) + " / " + current.items.length;
   }
