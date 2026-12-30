@@ -154,3 +154,6 @@ footer{background:var(--nuit);color:#c9d3f7;padding:44px 0 120px}footer .large{d
 @media(max-width:900px){.page-inscription .deux{grid-template-columns:1fr}.cote{display:contents}.page-inscription .intro{margin:0}.console{position:sticky;top:8px;z-index:3;padding:12px 18px 14px;font-size:15px;box-shadow:0 6px 20px #0006}.console div:not(.derniere):not(.jauge):not(.jauge div):not(#console){display:none}.derniere{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jauge{margin-top:8px;height:9px}}
 @media(max-width:700px){.prix li{grid-template-columns:1fr 1fr}.prix h3{grid-column:1/-1}.prix b{font-size:27px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.merci .bulle{white-space:pre-line;text-align:left;background:#dcf8c6;color:#0b1a12;padding:16px 18px;border-radius:18px 18px 4px 18px;margin:14px 0 20px;font-size:1rem;line-height:1.45;overflow-wrap:anywhere}
+.console[hidden]{display:none}

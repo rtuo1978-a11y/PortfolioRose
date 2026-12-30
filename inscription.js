@@ -65,6 +65,17 @@ function confettis() {
   }
 }
 
+// Le message que l'élève (ou son parent) envoie à la formatrice après l'inscription
+function messageWhatsApp({ nom, adulte, age, formations, cours, habitation, propose }) {
+  const lignes = [
+    'Bonjour Goyéli Rose,',
+    `Je vous contacte pour une formation en informatique. ${adulte ? `Je m’appelle ${nom} et je viens de m’inscrire sur votre site.` : `Je viens d’inscrire ${nom} (${age.toLowerCase()}) sur votre site.`}`,
+    `${formations.length > 1 ? 'Formations' : 'Formation'} : ${formations.join(', ')}\nCours : ${cours === 'Je ne sais pas encore' ? 'à décider ensemble' : cours.toLowerCase()}\nLieu d’habitation : ${habitation}${propose ? `\nPrix proposé : ${francs(propose)} par mois` : ''}`,
+    'Quand pouvons-nous en parler ? Merci.',
+  ];
+  return lignes.join('\n\n');
+}
+
 $('#form').onsubmit = async (e) => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f)), formations = choisies(), v = (k) => (d[k] || '').trim();
@@ -92,10 +103,17 @@ $('#form').onsubmit = async (e) => {
     m.querySelector('p').textContent = `Je te rappelle bientôt au ${v('telephone')} pour ${formations.join(', ')}. ${nego ? `Tu proposes ${francs(montantEnvoye)} par mois : on négocie au téléphone.` : REMISE ? `Ta remise de ${francs(REMISE)} est notée pour le premier mois.` : ''}`;
     const a = document.createElement('a');
     a.className = 'bouton';
-    if (WHATSAPP) { a.textContent = 'M’écrire sur WhatsApp'; a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Bonjour, je viens de m’inscrire sur le site des formations.')}`; }
-    else { a.textContent = 'Essayer le mini-jeu'; a.href = 'index.html#jeu'; }
+    if (WHATSAPP) {
+      const texte = messageWhatsApp({ nom: v('nom'), adulte: d.tranche_age === '18 ans et plus', age: d.tranche_age, formations, cours: d.cours, habitation: v('habitation'), propose: nego && montantEnvoye });
+      const aide = document.createElement('p'), bulle = document.createElement('div');
+      aide.textContent = 'Ton message WhatsApp est déjà écrit. Appuie sur le bouton, puis sur envoyer.';
+      bulle.className = 'bulle'; bulle.textContent = texte;
+      m.append(aide, bulle);
+      a.textContent = 'Envoyer sur WhatsApp'; a.target = '_blank'; a.rel = 'noopener';
+      a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
+    } else { a.textContent = 'Essayer le mini-jeu'; a.href = 'index.html#jeu'; }
     m.append(a);
-    $('#zone-form').replaceChildren(m); m.focus(); confettis();
+    $(".console").hidden = true; $("#zone-form").replaceChildren(m); m.focus(); confettis();
   } catch {
     $('#erreur').textContent = 'L’envoi n’a pas marché. Vérifie ta connexion et réessaie, ou écris à rtuo1978@gmail.com.';
     b.disabled = false; b.textContent = 'Envoyer mon inscription';
