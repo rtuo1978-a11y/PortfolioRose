@@ -1,23 +1,31 @@
 const $ = (s) => document.querySelector(s);
-const NOMS = ['Bureautique', 'Jeux vidéo', 'Python', 'Applications', 'Algorithmique', 'C++', 'Logiciels', 'GitHub et hébergement', 'Vibe coding'];
+const FORMATIONS = {
+  'Bureautique': 'Word, Excel, PowerPoint, Access', 'Jeux vidéo': 'Crée ton propre jeu', 'Python': 'Le langage idéal pour débuter',
+  'Applications': 'Crée une appli pour téléphone', 'Algorithmique': 'Apprends la logique des programmes', 'C++': 'Un langage rapide et puissant',
+  'Logiciels': 'Crée un programme pour ordinateur', 'GitHub et hébergement': 'Mets tes projets en ligne', 'Vibe coding': 'Crée avec l’aide de l’IA',
+};
 const deja = (new URLSearchParams(location.search).get('f') || '').split('|');
-const puces = (zone, nom, type, liste) => ($(zone).innerHTML = liste.map((v) => `<label class="puce"><input type="${type}" name="${nom}" value="${v}"${deja.includes(v) ? ' checked' : ''}>${v}</label>`).join(''));
-puces('#puces', 'formation', 'checkbox', NOMS);
+const puces = (zone, nom, type, liste) => ($(zone).innerHTML = liste.map((v) => `<label class="puce"><input type="${type}" name="${nom}" value="${v}"${deja.includes(v) ? ' checked' : ''}><span><b>${v}</b>${FORMATIONS[v] ? `<small>${FORMATIONS[v]}</small>` : ''}</span></label>`).join(''));
+puces('#puces', 'formation', 'checkbox', Object.keys(FORMATIONS));
 puces('#ages', 'tranche_age', 'radio', [AGE_ENFANT, '12-14 ans', '15-17 ans', '18 ans et plus']);
 puces('#lieux', 'cours', 'radio', ['À domicile', 'En ligne', 'Je ne sais pas encore']);
 const choisies = () => [...document.querySelectorAll('#puces input:checked')].map((x) => x.value);
 
-// Le programme s'écrit pendant que l'élève remplit le formulaire
-function programme() {
-  const d = Object.fromEntries(new FormData($('#form'))), f = choisies(), zone = $('#console');
-  const lignes = [['formations', f.length ? '[' + f.map((x) => `"${x}"`).join(', ') + ']' : ''], ['age', d.tranche_age && `"${d.tranche_age}"`], ['cours', d.cours && `"${d.cours}"`], ['prix', d.accordprix === 'oui' ? '"ok"' : d.accordprix && (d.budget || '"à négocier"')], ['eleve', d.nom && `"${d.nom.trim()}"`], ['habite', d.habitation && `"${d.habitation.trim()}"`], ['telephone', d.telephone && '"•••"']];
-  zone.replaceChildren(...lignes.map(([k, v]) => {
-    const l = document.createElement('div'), b = document.createElement('b'), i = document.createElement('i');
-    b.textContent = k; i.textContent = v || '…'; l.append(b, ' = ', i); return l;
-  }));
-  [...zone.children].findLast((l, n) => n === 0 || lignes[n][1]).className = 'derniere';
-  $('#jauge').style.width = (lignes.filter((l) => l[1]).length / lignes.length) * 100 + '%';
+// Le formulaire avance en trois étapes
+const ETAPES = ['ta formation', 'l’élève et le prix', 'tes coordonnées'];
+let etape = 0;
+function aller(n, defiler = true) {
+  etape = n;
+  document.querySelectorAll('.etape').forEach((e, i) => (e.hidden = i !== n));
+  document.querySelectorAll('.traits i').forEach((e, i) => e.classList.toggle('fait', i <= n));
+  $('#titre-etape').textContent = `Étape ${n + 1} sur 3 : ${ETAPES[n]}`;
+  $('#retour').hidden = !n;
+  $('#form [type=submit]').textContent = n < 2 ? 'Continuer' : 'Envoyer mon inscription';
+  $('#erreur').textContent = '';
+  if (defiler) { $('#zone-form').scrollIntoView({ block: 'start' }); $('#titre-etape').focus({ preventScroll: true }); }
 }
+$('#retour').onclick = () => aller(etape - 1);
+aller(0, false);
 
 // Prix de départ des formations choisies, puis le montant proposé par l'élève
 const montant = () => Number(($('[name=budget]').value || '').replace(/\D/g, ''));
@@ -47,11 +55,11 @@ function devis() {
 }
 $('[name=budget]').addEventListener('input', (e) => { const n = montant(); e.target.value = n ? n.toLocaleString('fr-FR').replace(/\s/g, ' ') : ''; });
 $('#form').addEventListener('input', (e) => {
+  $('#erreur').textContent = '';
   if (e.target.name === 'accordprix') { $('#nego').hidden = e.target.value !== 'non'; if (e.target.value === 'non') $('[name=budget]').focus(); }
-  programme();
   if (['formation', 'cours', 'tranche_age', 'accordprix', 'budget'].includes(e.target.name)) devis();
 });
-programme(); devis();
+devis();
 chargerPrix().then(devis);
 
 function confettis() {
@@ -79,18 +87,25 @@ function messageWhatsApp({ nom, adulte, age, formations, cours, habitation, prop
 $('#form').onsubmit = async (e) => {
   e.preventDefault();
   const f = e.target, d = Object.fromEntries(new FormData(f)), formations = choisies(), v = (k) => (d[k] || '').trim();
-  const probleme =
+  const probleme = [
+    () => (
     !formations.length ? ['Choisis au moins une formation.', '#puces input'] :
+    null),
+    () => (
     !d.tranche_age ? ['Choisis l’âge de l’élève.', '#ages input'] :
     !d.cours ? ['Dis-moi où tu veux suivre les cours.', '#lieux input'] :
     !d.accordprix ? ['Dis-moi si le prix te va, ou si tu veux négocier.', '[name=accordprix]'] :
     d.accordprix === 'non' && (montant() < 1000 || montant() > 5000000) ? ['Écris le montant que tu proposes par mois, ex. 30 000.', '[name=budget]'] :
+    null),
+    () => (
     v('nom').length < 2 ? ['Écris le nom de l’élève.', '[name=nom]'] :
     v('habitation').length < 2 ? ['Écris la commune ou le quartier.', '[name=habitation]'] :
     !/^[0-9+ ().-]{8,20}$/.test(v('telephone')) ? ['Vérifie le numéro de téléphone.', '[name=telephone]'] :
-    !d.accord ? ['Coche la case d’accord pour que je puisse te contacter.', '[name=accord]'] : null;
+    !d.accord ? ['Coche la case d’accord pour que je puisse te contacter.', '[name=accord]'] : null),
+  ][etape]();
   $('#erreur').textContent = probleme ? probleme[0] : '';
   if (probleme) return f.querySelector(probleme[1]).focus();
+  if (etape < 2) return aller(etape + 1);
   const b = f.querySelector('[type=submit]');
   const nego = d.accordprix === 'non', montantEnvoye = montant();
   b.disabled = true; b.textContent = 'Envoi…';
@@ -113,7 +128,7 @@ $('#form').onsubmit = async (e) => {
       a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(texte)}`;
     } else { a.textContent = 'Essayer le mini-jeu'; a.href = 'index.html#jeu'; }
     m.append(a);
-    $(".console").hidden = true; $("#zone-form").replaceChildren(m); m.focus(); confettis();
+    $("#zone-form").replaceChildren(m); $('#zone-form').scrollIntoView({ block: 'start' }); m.focus({ preventScroll: true }); confettis();
   } catch {
     $('#erreur').textContent = 'L’envoi n’a pas marché. Vérifie ta connexion et réessaie, ou écris à rtuo1978@gmail.com.';
     b.disabled = false; b.textContent = 'Envoyer mon inscription';
