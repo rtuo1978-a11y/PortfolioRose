@@ -1,37 +1,6 @@
 <!doctype html>
-<html lang="fr">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Laisser un avis | Goyéli Rose Tuo</title><meta name="robots" content="noindex">
-<link rel="icon" href="icone.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
-</head>
-<body class="page-avis">
-<div class="large">
-  <nav><a class="marque" href="index.html"><b aria-hidden="true">{ }</b> Goyéli Rose, formatrice</a></nav>
-  <h1>Raconte <em>ton cours</em></h1>
-  <p>Qu'as-tu appris ? Qu'as-tu créé ? Écris-le avec tes mots. Goyéli Rose lit chaque avis avant de le publier.</p>
-  <form id="form" novalidate>
-    <label class="champ">Ton prénom<input name="prenom" maxlength="40" autocomplete="given-name"></label>
-    <label class="champ">Ce que tu as appris<small>Ex. Python, Excel, création de jeux</small><input name="formation" maxlength="60"></label>
-    <label class="champ">Ton avis<textarea name="texte" rows="4" maxlength="400"></textarea></label>
-    <label class="accord"><input type="checkbox" name="accord"><span>J'ai suivi un cours avec Goyéli Rose et j'accepte que mon prénom et mon avis soient affichés sur le site. Si j'ai moins de 18 ans, un parent est d'accord.</span></label>
-    <p class="erreur" id="erreur" role="alert"></p>
-    <button class="bouton" type="submit">Envoyer mon avis</button>
-  </form>
-</div>
-<script src="config.js"></script>
-<script>
-document.getElementById('form').onsubmit = async (e) => {
-  e.preventDefault();
-  const f = e.target, d = Object.fromEntries(new FormData(f)), err = document.getElementById('erreur'), v = (k) => (d[k] || '').trim();
-  err.textContent = v('prenom').length < 2 ? 'Écris ton prénom.' : v('formation').length < 2 ? 'Dis ce que tu as appris.' : v('texte').length < 10 ? 'Écris une phrase ou deux.' : !d.accord ? 'Coche la case d’accord.' : '';
-  if (err.textContent) return;
-  const b = f.querySelector('button'); b.disabled = true;
-  try {
-    await envoyer('avis', { prenom: v('prenom'), formation: v('formation'), texte: v('texte'), accord: true });
-    f.outerHTML = '<div class="merci"><h3>Merci !</h3><p>Ton avis est bien arrivé.</p><a class="bouton" href="index.html">Retour au site</a></div>';
-  } catch { err.textContent = 'L’envoi n’a pas marché. Réessaie dans un instant.'; b.disabled = false; }
-};
-</script>
-</body>
-</html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clavikids</title><meta name="robots" content="noindex">
+<script>location.replace('https://clavikids.onrender.com/avis.html' + location.search + location.hash)</script>
+<meta http-equiv="refresh" content="0;url=https://clavikids.onrender.com/avis.html"></head>
+<body><p><a href="https://clavikids.onrender.com/avis.html">Le site a changé d'adresse : clavikids.onrender.com</a></p></body></html>
