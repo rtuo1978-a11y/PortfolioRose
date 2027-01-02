@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inscrire mon enfant | Clavikids</title><meta name="description" content="Inscrivez votre enfant à un cours d'informatique Clavikids.">
+<meta name="theme-color" content="#39b6ff">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preload" href="baloo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kids.css?v=1">
+</head>
+<body class="page ">
+<div class="large">
+  <nav aria-label="Principale"><a class="marque" href="index.html"><img src="icone.svg" alt="" width="42" height="42">Clavikids</a></nav>
+  <main>
+    <h1>J'inscris mon enfant</h1>
+    <p class="intro">Trois petites étapes, une minute. Ça ne vous engage à rien.</p>
+    <div id="zone-form">
+      <form id="form" novalidate>
+        <div class="etapes"><p id="titre-etape" tabindex="-1" aria-live="polite"></p><div class="traits" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <div class="etape">
+        <fieldset><legend>Quel âge a votre enfant ?</legend><div class="puces" id="ages"></div></fieldset>
+        <fieldset id="choix-cours" hidden><legend>Quel cours lui plairait ?<small>Vous pouvez en choisir plusieurs.</small></legend><div class="puces" id="puces"></div></fieldset>
+        </div>
+        <div class="etape" hidden>
+        <fieldset><legend>Où auront lieu les cours ?</legend><div class="puces" id="lieux"></div></fieldset>
+        <div class="devis" id="devis" aria-live="polite"></div>
+        <fieldset><legend>Ce prix vous va ?</legend><div class="puces">
+          <label class="puce"><input type="radio" name="accordprix" value="oui"><span><b>Oui, ça me va</b></span></label>
+          <label class="puce"><input type="radio" name="accordprix" value="non"><span><b>Je veux négocier</b></span></label>
+        </div></fieldset>
+        <div class="nego" id="nego" hidden>
+          <label class="champ">Combien proposez-vous par mois ?<small>La remise de première inscription ne s'ajoute pas à un prix négocié.</small><span class="montant"><input name="budget" inputmode="numeric" autocomplete="off" maxlength="9"><span aria-hidden="true">F / mois</span></span><span class="conseil" id="conseil" aria-live="polite"></span></label>
+          <label class="champ">Dites-nous pourquoi<small>Ex. je paie 3 mois d'un coup, j'inscris deux enfants</small><textarea name="negociation" rows="3" maxlength="300"></textarea></label>
+        </div>
+        </div>
+        <div class="etape" hidden>
+        <label class="champ">Prénom et nom de l'enfant<input name="nom" autocomplete="off" maxlength="80" required></label>
+        <label class="champ">Lieu d'habitation<small>Commune et quartier suffisent, ex. Yopougon, Niangon</small><input name="habitation" autocomplete="address-level2" maxlength="120" required></label>
+        <label class="champ">Votre téléphone ou WhatsApp<small>Le numéro d'un parent</small><input name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="20" required></label>
+        <label class="champ">Un projet, une question ? <small>Facultatif</small><textarea name="message" rows="3" maxlength="500"></textarea></label>
+        <label class="piege" aria-hidden="true">Ne pas remplir<input name="site" tabindex="-1" autocomplete="off"></label>
+        <label class="accord"><input type="checkbox" name="accord" required><span>Je suis le parent ou le tuteur de l'enfant. J'accepte que Clavikids garde ces informations pour me contacter au sujet des cours. Elles ne sont ni publiées ni vendues, et je peux demander leur suppression.</span></label>
+        </div>
+        <p class="erreur" id="erreur" role="alert"></p>
+        <div class="suite"><button class="touche retour" type="button" id="retour" hidden>Retour</button><button class="touche vert" type="submit">Continuer</button></div>
+      </form>
+    </div>
+  </main>
+</div>
+<script src="config.js?v=1"></script><script src="inscription.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clavikids | Cours d'informatique pour enfants jusqu'à 15 ans</title>
+<meta name="description" content="Jeux, robots, Python, exposés : des cours d'informatique pour les enfants de 0 à 15 ans, à domicile ou en ligne.">
+<meta property="og:title" content="Clavikids, l'informatique des enfants">
+<meta property="og:description" content="Des cours pour jouer, créer et coder, de 0 à 15 ans. À domicile ou en ligne.">
+<meta property="og:image" content="https://clavikids.onrender.com/partage.jpg">
+<meta name="theme-color" content="#ffd02e">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://images.pexels.com">
+<link rel="preload" href="baloo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="kids.css?v=1">
+</head>
+<body>
+<header class="haut">
+  <i class="nuage" style="top:120px;animation-delay:-12s"></i><i class="nuage" style="top:330px;animation-delay:-34s;animation-duration:60s"></i>
+  <div class="large">
+    <nav aria-label="Principale"><a class="marque" href="#"><img src="icone.svg" alt="" width="42" height="42">Clavikids</a><a class="touche vert vers" href="inscription.html">S'inscrire</a></nav>
+    <div class="accueil">
+      <div>
+        <h1><span>Joue.</span> <span>Crée.</span> <span>Code&nbsp;!</span></h1>
+        <p>Des cours d'informatique pour les enfants, des tout-petits jusqu'à 15 ans. À la maison ou en ligne.</p>
+        <a class="touche rouge" href="#ages">Quel âge as-tu ?</a>
+      </div>
+      <div class="photos">
+        <div class="photo un"><img src="https://images.pexels.com/photos/11025058/pexels-photo-11025058.jpeg?auto=compress&cs=tinysrgb&w=1000&h=890&fit=crop" width="1000" height="890" fetchpriority="high" alt="Deux écoliers sourient devant un ordinateur portable"></div>
+        <div class="photo deux"><img src="https://images.pexels.com/photos/18797675/pexels-photo-18797675.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" style="object-position:82% 50%" alt="Une petite fille tape sur un clavier"></div>
+        <b class="touche bleu vole" style="left:0;top:4%" aria-hidden="true">A</b><b class="touche vert vole" style="right:3%;top:2%;animation-delay:-2s" aria-hidden="true">+</b><b class="touche rose vole" style="left:8%;bottom:4%;animation-delay:-3.4s" aria-hidden="true">★</b>
+      </div>
+    </div>
+  </div>
+  <p class="chante">Appuie sur les touches, elles chantent !</p>
+  <div class="clavier" id="clavier" role="group" aria-label="Clavier musical"></div>
+</header>
+
+<main>
+<section id="ages">
+  <div class="large">
+    <h2>À chaque âge, son aventure</h2>
+    <div class="ages">
+      <a class="age rose" href="inscription.html?a=0"><div class="photo"><img loading="lazy" src="https://images.pexels.com/photos/18797675/pexels-photo-18797675.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" style="object-position:75% 50%" alt="Une petite fille découvre un ordinateur"></div><h3>0 à 5 ans</h3><p>On découvre les couleurs, les sons et les lettres, avec papa, maman ou un grand. Avant 2 ans, on joue sans écran.</p><b>C'est mon âge</b></a>
+      <a class="age bleu" href="inscription.html?a=1"><div class="photo"><img loading="lazy" src="https://images.pexels.com/photos/11025020/pexels-photo-11025020.jpeg?auto=compress&cs=tinysrgb&w=900" width="900" height="600" style="object-position:62% 60%" alt="Deux garçons travaillent sur un ordinateur en classe"></div><h3>6 à 11 ans</h3><p>On commande un robot, on fabrique un premier jeu et on fait de beaux exposés.</p><b>C'est mon âge</b></a>
+      <a class="age jaune" href="inscription.html?a=2"><div class="photo"><img loading="lazy" src="https://images.pexels.com/photos/5896689/pexels-photo-5896689.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="556" style="object-position:78% 50%" alt="Une jeune fille utilise un ordinateur portable dehors"></div><h3>12 à 15 ans</h3><p>On écrit du vrai code, on crée une appli et on apprend à utiliser l'IA sans se faire piéger.</p><b>C'est mon âge</b></a>
+    </div>
+  </div>
+</section>
+
+<section class="jeu" id="jeu">
+  <div class="large cote2">
+    <div><h2>Aide le robot à attraper la pièce</h2><p>Choisis les ordres, puis appuie sur Partir. Attention aux trous !</p><p>Et voilà, tu viens d'écrire ton premier programme.</p></div>
+    <div class="plateau">
+      <div class="piste" id="piste" role="img" aria-label="Le robot, des trous et une pièce à attraper"></div>
+      <div class="programme" id="programme" aria-label="Ton programme"></div>
+      <div class="commandes"><button class="touche jaune" data-c="avancer" type="button">→ Avancer</button><button class="touche rose" data-c="sauter" type="button">⤴ Sauter</button><button class="touche vert" id="lancer" type="button">Partir !</button><button class="touche" id="effacer" type="button" style="--c:#e9e1f5;--o:#8e7ab0">Effacer</button></div>
+      <p class="verdict" id="verdict" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section id="cours">
+  <div class="large">
+    <h2>Qu'est-ce qu'on fabrique ?</h2>
+    <p class="intro">Choisis un ou plusieurs cours. Pas besoin de savoir déjà.</p>
+    <ul class="grille" id="grille"></ul>
+  </div>
+</section>
+
+<section class="parents" id="parents">
+  <div class="large cote2">
+    <div class="photo"><img loading="lazy" src="https://images.pexels.com/photos/11025019/pexels-photo-11025019.jpeg?auto=compress&cs=tinysrgb&w=1100" width="1100" height="734" alt="Deux enfants vus de dos travaillent ensemble sur un ordinateur"></div>
+    <div>
+      <h2>Chers parents</h2>
+      <ul class="points">
+        <li><span class="touche jaune" aria-hidden="true">⌂</span><div><b>Chez vous ou en ligne</b>Vous choisissez à l'inscription, et vous pouvez en discuter après.</div></li>
+        <li><span class="touche rose" aria-hidden="true">♥</span><div><b>Les petits avec un adulte</b>Jusqu'à 5 ans, un parent ou un proche reste à côté de l'enfant.</div></li>
+        <li><span class="touche bleu" aria-hidden="true">✓</span><div><b>C'est vous qui inscrivez</b>Vos informations servent seulement à vous contacter pour les cours.</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="large">
+    <h2>Les prix, par mois</h2>
+    <p class="intro">Ce sont des prix de départ. On en discute ensuite selon le niveau de l'enfant.</p>
+    <ul class="prix" id="prix"></ul>
+    <div class="cadeaux"><p class="cadeau"><b id="r-enfant"></b><span>par mois et par cours pour les moins de 12 ans</span></p><p class="cadeau" id="r-premier"><b></b><span>sur le premier mois de la première inscription</span></p></div>
+    <p class="note">La réduction du premier mois compte une seule fois par enfant, sur le prix de départ. Vous préférez négocier ? Proposez votre prix à l'inscription.</p>
+  </div>
+</section>
+
+<section id="avis" hidden><div class="large"><h2>Ils ont appris chez Clavikids</h2><div class="avis" id="liste-avis"></div></div></section>
+
+<section class="appel" id="appel"><div class="large"><h2>On commence quand ?</h2><p>L'inscription prend une minute et n'engage à rien.</p><a class="touche rouge vers" href="inscription.html">Inscrire mon enfant</a></div></section>
+</main>
+
+<footer><div class="large"><span>Clavikids, Abidjan</span><a id="contact" href="#" target="_blank" rel="noopener">Nous écrire sur WhatsApp</a><a href="avis.html">Laisser un avis</a><a href="https://www.pexels.com" rel="noopener">Photos : Pexels</a><img id="signe" src="icone.svg" alt="" width="44" height="44"></div></footer>
+<div class="barre" id="barre"><span id="compte" aria-live="polite"></span><a class="touche vert vers" href="inscription.html">S'inscrire</a></div>
+<script src="config.js?v=1"></script><script src="site.js?v=1"></script>
+</body>
+</html>
